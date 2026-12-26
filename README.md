@@ -2,7 +2,6 @@
  
 Exploratory data analysis of US airline arrival delays, done entirely in Microsoft Excel.
  
-!(dashboard.png)
  
 ## Questions
  

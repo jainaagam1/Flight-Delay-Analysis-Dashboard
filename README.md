@@ -1,183 +1,72 @@
-# ✈️ Flight Delay Analysis Dashboard
-
-## 📌 Project Overview
-
-The **Flight Delay Analysis Dashboard** is an interactive Microsoft Excel project developed to analyze and visualize monthly flight delay performance across **10 major Indian cities**. The dashboard transforms raw operational data into meaningful insights, enabling users to monitor trends, compare airport performance, and identify operational bottlenecks.
-
-This project demonstrates practical data analysis skills using Microsoft Excel, including data cleaning, transformation, KPI reporting, and dashboard design.
-
----
-
-## 🎯 Objectives
-
-- Analyze monthly flight delay performance across multiple airports.
-- Compare delay percentages among different cities.
-- Identify seasonal and monthly trends in delays.
-- Provide a clear visual summary for operational monitoring.
-- Support data-driven decision-making through interactive reporting.
-
----
-
-## 📊 Dataset
-
-The dataset contains monthly flight delay percentages for ten Indian cities:
-
-- Delhi
-- Mumbai
-- Bengaluru
-- Chennai
-- Kolkata
-- Hyderabad
-- Pune
-- Ahmedabad
-- Kochi
-- Goa
-
-### Data Attributes
-
-- Month
-- City
-- Flight Delay (%)
-
----
-
-## 🛠 Tools & Technologies
-
-- Microsoft Excel
-- Pivot Tables
-- Pivot Charts
-- Conditional Formatting
-- XLOOKUP
-- INDEX-MATCH
-- IF Functions
-- Sorting & Filtering
-- Excel Charts
-
----
-
-## 📈 Dashboard Features
-
-- Monthly flight delay trend analysis
-- City-wise delay comparison
-- Interactive Pivot Tables
-- Dynamic Charts
-- Conditional Formatting for quick identification of high-delay periods
-- Executive-ready dashboard layout
-
----
-
-## 📋 Key Analysis Performed
-
-### Data Preparation
-
-- Organized and cleaned raw flight delay data.
-- Structured the dataset for efficient reporting.
-- Removed inconsistencies to improve data quality.
-
-### Trend Analysis
-
-- Evaluated monthly fluctuations in flight delays.
-- Identified months with peak operational disruptions.
-- Compared airport performance throughout the year.
-
-### Comparative Analysis
-
-- Compared delay percentages across ten cities.
-- Highlighted airports with consistently higher or lower delays.
-
-### Performance Monitoring
-
-- Summarized key operational metrics.
-- Presented insights through interactive visualizations.
-
----
-
-## 💡 Key Insights
-
-The dashboard enables users to:
-
-- Monitor monthly delay performance.
-- Compare operational efficiency among airports.
-- Identify seasonal delay patterns.
-- Detect potential operational bottlenecks.
-- Support informed decision-making through visual reporting.
-
----
-
-## 📂 Project Structure
-
-```
-Flight-Delay-Analysis/
-│
-├── Flight_Delay_Dashboard.xlsx
-├── README.md
-└── Screenshots/
-    ├── Dashboard.png
-    ├── PivotTables.png
-    └── Charts.png
-```
-
----
-
-## 📸 Dashboard Preview
-
-> *(Add a screenshot of your dashboard here.)*
-
-Example:
-
-```
-Screenshots/Dashboard.png
-```
-
----
-
-## 🚀 Skills Demonstrated
-
-- Data Cleaning
-- Data Transformation
-- Exploratory Data Analysis (EDA)
-- Dashboard Design
-- Business Reporting
-- KPI Development
-- Trend Analysis
-- Variance Analysis
-- Data Visualization
-- Microsoft Excel
-
----
-
-## 📚 Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Structuring real-world datasets
-- Building interactive Excel dashboards
-- Performing business-oriented data analysis
-- Designing executive-ready reports
-- Presenting analytical findings using visualizations
-
----
-
-## 📌 Future Improvements
-
-- Add automated data refresh using Power Query.
-- Integrate Power Pivot for advanced data modeling.
-- Develop the dashboard in Power BI for enhanced interactivity.
-- Include predictive trend forecasting.
-
----
-
-## 👤 Author
-
-**Aagam Jain**
-
-AI & Machine Learning Undergraduate  
-Interested in Data Analytics, Business Intelligence, and Artificial Intelligence.
-
----
-
-## ⭐ Resume Description
-
-**Flight Delay Analysis Dashboard**
-
-Developed an interactive Microsoft Excel dashboard to analyze monthly flight delay performance across 10 major Indian cities. Cleaned and transformed operational data, performed trend and variance analysis using Pivot Tables, XLOOKUP, and INDEX-MATCH, and designed executive-ready visualizations to support performance monitoring and data-driven decision-making.
+# US Airline Delay Analysis (2019–2023)
+ 
+Exploratory data analysis of US airline arrival delays, done entirely in Microsoft Excel.
+ 
+![Dashboard](dashboard.png)
+ 
+## Questions
+ 
+- Which airlines have the highest and lowest delay rates?
+- Which months are worst for delays?
+- How has the delay rate changed over the years?
+- What causes most of the delay time?
+ 
+## Data
+ 
+Monthly totals for each airline at each airport, from January 2019 to August 2023. One row is one airline, at one airport, in one month.
+ 
+| Column | Meaning |
+|---|---|
+| `year`, `month` | Time period |
+| `carrier_name` | Airline |
+| `airport`, `airport_name` | Airport code and name |
+| `arr_flights` | Arriving flights |
+| `arr_del15` | Flights arriving 15 or more minutes late |
+| `arr_cancelled` | Cancelled flights |
+| `arr_delay` | Total arrival delay time |
+| `carrier_delay`, `weather_delay`, `late_aircraft_delay` | Delay time by cause |
+ 
+## Process
+ 
+1. **Preparation:** kept the raw data untouched and worked on a copy, formatted as an Excel table.
+2. **Cleaning:** removed 338 rows with missing flight or delay counts, leaving 92,139 rows.
+3. **New columns:** `delay_rate`, `cancel_rate`, `other_delay` (delay time not covered by the three listed causes) and `date`.
+4. **Analysis:** descriptive statistics, correlation, a histogram, PivotTables and PivotCharts.
+5. **Dashboard:** KPI cards, four charts and a year slicer.
+ 
+Overall delay rate is calculated as total delayed flights divided by total arriving flights, not as an average of row percentages.
+ 
+## Key insights
+ 
+- **17.81%** of arriving flights were delayed (about 5.23 million of 29.38 million).
+- **JetBlue** had the highest delay rate (26.08%) and **Endeavor Air** the lowest (12.67%).
+- **June** was the worst month (22.75%) and **September** the best (13.24%), with a second peak in December (20.51%).
+- Comparing January–August, the delay rate fell to 9.50% in 2020, likely due to COVID-19, and reached 22.52% in 2023, above 2019 (19.95%).
+- **Late aircraft** (38%) and **carrier issues** (36%) were the largest causes of delay time in January–August across all years.
+- Arriving flights correlate strongly with delayed flights (r = 0.91) but not with delay rate (r = 0.006).
+ 
+## Recommendations
+ 
+- **Travellers:** where plans are flexible, September to November has lower delay rates than the summer months and December.
+- **Airlines:** review turnaround times and schedule buffers, since late-arriving aircraft are a leading cause of delay time.
+ 
+## Limitations
+ 
+- The data is monthly, so it cannot show delays by route, day or time of day.
+- 2023 covers January to August only.
+- `other_delay` is a remainder and should not be attributed to a specific cause.
+- The analysis shows patterns, not proof of what causes them.
+ 
+## Tools
+ 
+Microsoft Excel: tables, formulas, PivotTables, PivotCharts and slicers.
+ 
+## Files
+ 
+- `Airline_Delay_Cause.xlsx`: data, analysis and dashboard
+- `dashboard.png`: dashboard screenshot
+ 
+## Author
+ 
+Aagam
+ 
